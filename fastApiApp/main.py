@@ -21,7 +21,7 @@ def read_root():
     timelines_rows = fetch_all_timelines()
 
     if len(timelines_rows) == 0:
-        return {}
+        return []
 
     json_timelines = []
 
@@ -44,7 +44,7 @@ def get_all_timelines():
     timelines_rows = fetch_all_timelines()
 
     if len(timelines_rows) == 0:
-        return {}
+        return []
 
     json_timelines = []
 
