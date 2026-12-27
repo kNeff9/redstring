@@ -52,7 +52,7 @@ Now, you can spin up the docker container to start the app.
 docker compose up --build
 ```
 
-Visit http://localhost:5173 in your browser to see the app running.
+Visit http://localhost in your browser to see the app running.
 
 --- 
 ### Note:
