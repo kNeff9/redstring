@@ -50,7 +50,31 @@ for s in stories:
 
     timeline_candidates = get_timeline_candidates(s)
 
-    if len(timeline_candidates) < 1:
+    found_timeline = False
+
+    for row in timeline_candidates:
+
+        candidate_id = row[0]
+
+        latest_tl_stories = [item[2] for item in latest_timeline_stories(candidate_id)]
+
+        timeline_fit_res = determine_timeline_fit(latest_tl_stories, s.text)
+
+        if timeline_fit_res:
+
+            s.timeline_id = candidate_id
+            insert_story(s)
+
+            found_timeline = True
+
+            # I realize now that if a story fits into multiple timelines, I either have to have duplicate
+            # stories in the db with different timeline_id's, or have timeline_id contain multiple ids
+
+            # Both of these seem inneficient, so I will do some research. 
+
+            break
+
+    if not found_timeline:
 
         # If the story has no timelines it fits into, a new one is created
 
@@ -64,30 +88,6 @@ for s in stories:
         insert_timeline(new_timeline)
 
         insert_story(s)
-
-        continue
-
-    for row in timeline_candidates:
-
-        candidate_id = row[0]
-
-        s.timeline_id = candidate_id
-
-        latest_tl_stories = [item[2] for item in latest_timeline_stories(candidate_id)]
-
-        timeline_fit_res = determine_timeline_fit(latest_tl_stories, s.text)
-
-        if timeline_fit_res:
-
-            s.timeline_id = candidate_id
-            insert_story(s)
-
-        # I realize now that if a story fits into multiple timelines, I either have to have duplicate
-        # stories in the db with different timeline_id's, or have timeline_id contain multiple ids
-
-        # Both of these seem inneficient, so I will do some research. 
-
-        break
 
     
 
