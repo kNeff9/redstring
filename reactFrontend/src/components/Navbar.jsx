@@ -14,14 +14,20 @@ function isCurrentPage({ path, childPath }, pathname) {
   return pathname === path || Boolean(childPath && pathname.startsWith(childPath))
 }
 
-/** Puts the marker under the current item, sliding there if asked to. */
+/**
+ * Puts the marker under the current item, sliding there if asked to. Does
+ * nothing if it is already there or on its way, so a slide is never cut short.
+ */
 function placeMarker(marker, list, slide) {
   const current = list.querySelector('[aria-current="page"]')
   marker.hidden = !current
   if (!current) return
 
+  const left = `${current.offsetLeft + current.offsetWidth / 2}px`
+  if (marker.style.left === left) return
+
   marker.classList.toggle('navbar-marker-sliding', slide)
-  marker.style.left = `${current.offsetLeft + current.offsetWidth / 2}px`
+  marker.style.left = left
 }
 
 /**
@@ -43,19 +49,8 @@ export function Navbar() {
   // Items change width when the font loads or the window is resized
   useEffect(() => {
     const list = listRef.current
-    const widths = new Map()
-
-    const observer = new ResizeObserver((entries) => {
-      let hasChanged = false
-      for (const { target } of entries) {
-        if (widths.has(target) && widths.get(target) !== target.offsetWidth) hasChanged = true
-        widths.set(target, target.offsetWidth)
-      }
-      if (hasChanged) placeMarker(markerRef.current, list, false)
-    })
-
+    const observer = new ResizeObserver(() => placeMarker(markerRef.current, list, false))
     for (const item of list.children) observer.observe(item)
-    placeMarker(markerRef.current, list, false)
 
     return () => observer.disconnect()
   }, [])
