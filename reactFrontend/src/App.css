@@ -2,10 +2,15 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 1728px;
   min-height: 100svh;
-  margin: 0 auto;
   overflow-x: clip;
+}
+
+/* Pages keep the proportions of the Figma frame, centered in the window */
+.app > main {
+  width: 100%;
+  max-width: calc(1728 * var(--u));
+  margin: 0 auto;
 }
 
 .page-status {

@@ -1,13 +1,13 @@
 .navbar {
-  padding: 20px 12px 64px 44px;
+  padding: 14px 12px 54px 40px;
 }
 
 .navbar-block {
-  --depth: 48px;
+  --depth: 40px;
   --marker-height: 4px;
   --marker-width: 56px;
 
-  height: 56px;
+  height: 46px;
 }
 
 .navbar-links {
@@ -90,7 +90,9 @@
 
 @media (min-width: 800px) {
   .navbar {
-    padding: calc(55 * var(--u)) 0 0 calc(372 * var(--u));
+    --u: clamp(0.5px, calc(100vw / 1728 * var(--navbar-scale)), calc(1px * var(--navbar-scale)));
+
+    padding: calc(36 * var(--u)) 0 0;
   }
 
   .navbar-block {
@@ -100,6 +102,7 @@
 
     width: calc(1030 * var(--u));
     height: calc(95 * var(--u));
+    margin: 0 auto;
   }
 
   .navbar-links {

@@ -138,7 +138,7 @@
 
 @media (min-width: 800px) {
   .timeline-list-page {
-    padding: calc(198 * var(--u)) calc(84 * var(--u)) calc(120 * var(--u))
+    padding: calc(130 * var(--u)) calc(84 * var(--u)) calc(120 * var(--u))
       calc(125 * var(--u));
   }
 
@@ -148,7 +148,7 @@
   }
 
   .timeline-meta {
-    font-size: max(12px, calc(15 * var(--u)));
+    font-size: max(11px, calc(15 * var(--u)));
   }
 
   .timeline-stack {

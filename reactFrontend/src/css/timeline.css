@@ -164,7 +164,7 @@
 
 @media (min-width: 800px) {
   .timeline-page {
-    padding: calc(149 * var(--u)) calc(78 * var(--u)) 0;
+    padding: calc(110 * var(--u)) calc(78 * var(--u)) 0;
   }
 
   .timeline-header {
@@ -240,7 +240,7 @@
   /* The design uses 36px for two-sentence stories. Pipeline summaries are
      about three times as long, so they are set smaller to sit by the photo. */
   .story-text {
-    font-size: max(15px, calc(26 * var(--u)));
+    font-size: max(16px, calc(26 * var(--u)));
     line-height: 1.7;
   }
 }

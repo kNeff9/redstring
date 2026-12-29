@@ -8,8 +8,12 @@
 
 :root {
   /* One pixel of the 1728px wide Figma frame. Sizes written as
-     calc(48 * var(--u)) are 48px in Figma and shrink with the window. */
-  --u: clamp(0.6px, calc(100vw / 1728), 1px);
+     calc(48 * var(--u)) are 48px in Figma and shrink with the window.
+     --page-scale and --navbar-scale make everything smaller than in Figma:
+     raise or lower them to resize the pages or the navbar as a whole. */
+  --page-scale: 0.8;
+  --navbar-scale: 0.6;
+  --u: clamp(0.52px, calc(100vw / 1728 * var(--page-scale)), calc(1px * var(--page-scale)));
 
   --color-bg: #0a0a0a;
   --color-ink: #e6e8de;
