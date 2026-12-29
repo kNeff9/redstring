@@ -1,0 +1,110 @@
+.navbar {
+  padding: 20px 12px 64px 44px;
+}
+
+.navbar-block {
+  --depth: 48px;
+  --marker-height: 4px;
+  --marker-width: 56px;
+
+  height: 56px;
+}
+
+.navbar-links {
+  display: flex;
+  gap: clamp(12px, 4.5vw, 40px);
+  height: 100%;
+  margin: 0;
+  padding: 0 0 0 14px;
+  list-style: none;
+  color: var(--color-white);
+  font-size: clamp(13px, 4vw, 18px);
+  white-space: nowrap;
+}
+
+.navbar-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.navbar-item a {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.navbar-soon {
+  cursor: default;
+}
+
+/* Marker under the current page: a red strip on the front face, and its shadow
+   side carrying on down the underside of the bar. */
+.navbar-item-current::before,
+.navbar-item-current::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: calc(50% - var(--marker-width) / 2);
+  width: var(--marker-width);
+  pointer-events: none;
+}
+
+.navbar-item-current::before {
+  bottom: 0;
+  height: var(--marker-height);
+  background: var(--color-red);
+}
+
+.navbar-item-current::after {
+  top: 100%;
+  height: var(--depth);
+  background: var(--color-red-shade);
+  transform: skewX(-45deg);
+  transform-origin: top;
+}
+
+.navbar-fade {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Hides the lower part of the underside */
+.navbar-fade-bottom {
+  top: 100%;
+  left: calc(-1 * var(--depth) - 1px);
+  right: 0;
+  height: calc(var(--depth) + 1px);
+  background: linear-gradient(to bottom, transparent 39%, var(--color-bg) 92%);
+}
+
+/* Hides the far part of the left side */
+.navbar-fade-left {
+  top: 0;
+  bottom: calc(-1 * var(--depth) - 1px);
+  left: calc(-1 * var(--depth) - 1px);
+  width: calc(var(--depth) + 1px);
+  background: linear-gradient(to left, transparent 21%, var(--color-bg) 73%);
+}
+
+@media (min-width: 800px) {
+  .navbar {
+    padding: calc(55 * var(--u)) 0 0 calc(372 * var(--u));
+  }
+
+  .navbar-block {
+    --depth: calc(81 * var(--u));
+    --marker-height: calc(6 * var(--u));
+    --marker-width: calc(115 * var(--u));
+
+    width: calc(1030 * var(--u));
+    height: calc(95 * var(--u));
+  }
+
+  .navbar-links {
+    gap: calc(63 * var(--u));
+    padding-left: calc(36 * var(--u));
+    font-size: calc(32 * var(--u));
+  }
+}

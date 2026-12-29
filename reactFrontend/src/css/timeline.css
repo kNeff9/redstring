@@ -1,120 +1,246 @@
 .timeline-page {
-  /* Red thread: the connector colour, shared by the spine segments, the
-     dates and the back arrow. */
-  --thread: #ff3b3b;
-  --story-gap: 48px;
-
-  box-sizing: border-box;
-  width: 100%;
-  min-height: 100svh;
-  margin: 0 auto;
-  padding: 40px 24px;
-  background: url('../assets/collage_bg.png') center / cover no-repeat fixed;
-
-  @media (max-width: 1024px) {
-    padding: 24px 16px;
-  }
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px 0 20px;
 }
 
-.back-link {
-  display: inline-flex;
+.timeline-header {
+  display: grid;
+  grid-template-columns: auto 1fr;
   align-items: center;
-  justify-content: center;
-  margin-bottom: 24px;
-  padding: 4px;
-  color: var(--thread);
-  text-decoration: none;
+  gap: 16px;
+  margin-bottom: 40px;
 }
 
-.back-icon {
-  width: 44px;
+.timeline-back {
+  display: grid;
+  place-items: center;
+  width: 32px;
   height: 44px;
 }
 
-.back-link:hover .back-icon {
-  transform: translateX(-3px);
+.timeline-back svg {
+  width: 16px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .back-icon {
-    transition: transform 150ms ease;
-  }
+.timeline-back:hover {
+  color: var(--color-red);
 }
 
-.back-link:focus-visible {
-  outline: 2px solid var(--thread);
-  outline-offset: 2px;
-  border-radius: 6px;
+.timeline-title,
+.timeline-title-long {
+  font-size: 28px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
-.timeline-status {
-  color: #f3f4f6;
-}
+.follow {
+  --follow-border: 3px;
 
-.story-list {
-  position: relative;
-  list-style: none;
-  margin: 0 auto;
+  grid-column: 2;
+  justify-self: start;
+  display: flex;
+  align-items: stretch;
+  height: 40px;
   padding: 0;
-  max-width: 900px;
-  display: flex;
-  flex-direction: column;
-  gap: var(--story-gap);
+  border: var(--follow-border) solid var(--color-face-front);
+  background: none;
+  font-size: 17px;
+  cursor: pointer;
 }
 
-.story-item {
+.follow:hover {
+  border-color: var(--color-red-shade);
+}
+
+.follow-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  border-right: var(--follow-border) solid var(--color-face-front);
+}
+
+.follow-icon svg {
+  width: 18px;
+}
+
+.follow[aria-pressed='true'] .follow-icon {
+  color: var(--color-check);
+}
+
+.follow-label {
+  flex: 1;
+  align-self: center;
+  padding: 0 12px 4px;
+  line-height: 1;
+}
+
+/* The red string. The spine is a 3D block, and every story adds a branch that
+   comes out of its front. */
+.string {
+  --string: 10px;
+  --string-depth: 8px;
+  --branch: 26px;
+
   position: relative;
-  z-index: 1;
-  display: flex;
+  flex: 1;
+  padding-left: calc(var(--string-depth) + var(--string));
 }
 
-/* One short red segment per gap, bridging a card to the next one. Drawn in
-   the empty space between cards only, so no line ever runs behind content. */
-.story-item:not(:last-child)::after {
-  content: "";
+.string-spine {
+  --depth: var(--string-depth);
+  --slope: 1;
+  --face-front: var(--color-red);
+  --face-side: var(--color-red-shade);
+  --face-bottom: var(--color-red-shade);
+
   position: absolute;
-  top: 100%;
-  height: var(--story-gap);
-  left: 50%;
-  transform: translateX(-1px);
-  width: 2px;
-  background: var(--thread);
+  top: 0;
+  bottom: 0;
+  left: var(--string-depth);
+  width: var(--string);
 }
 
-.story-date {
-  display: block;
-  margin-bottom: 12px;
-  color: var(--thread);
-  font-size: 18px;
-  font-weight: 600;
-}
-
-.story-card {
-  box-sizing: border-box;
-  width: 100%;
-  padding: 24px 20px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: rgba(20, 20, 28, 0.6);
-  text-align: left;
-}
-
-.story-number {
-  display: inline-block;
-  margin-bottom: 8px;
-  padding: 2px 10px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--accent);
-  background: var(--accent-bg);
-}
-
-.story-content {
+.string-stories {
   margin: 0;
-  font-size: 15px;
-  line-height: 1.6;
-  color: #f3f4f6;
+  padding: 0;
+  list-style: none;
+}
+
+.story {
+  position: relative;
+  padding: 0 0 56px 16px;
+}
+
+.story-branch,
+.story-branch::after {
+  position: absolute;
+  left: 0;
+  width: var(--branch);
+}
+
+.story-branch {
+  top: 0;
+  height: var(--string);
+  background: var(--color-red);
+}
+
+/* Underside of the branch. Its left end meets the spine, and its right end is
+   cut at 45 degrees. */
+.story-branch::after {
+  content: '';
+  top: 100%;
+  height: var(--string-depth);
+  background: var(--color-red-shade);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--string-depth)) 100%, 0 100%);
+}
+
+.story-heading {
+  padding-left: calc(var(--branch) + 2px);
+  font-size: 21px;
+  line-height: 1.3;
+  /* Centers the first line on the branch */
+  transform: translateY(calc(var(--string) / 2 - 0.65em));
+}
+
+.story-body {
+  display: grid;
+  gap: 18px;
+  margin-top: 16px;
+}
+
+.story-photo {
+  width: 100%;
+  aspect-ratio: 504 / 336;
+}
+
+.story-text {
+  font-size: 16px;
+  line-height: 1.75;
   overflow-wrap: break-word;
   white-space: pre-wrap;
+}
+
+@media (min-width: 800px) {
+  .timeline-page {
+    padding: calc(149 * var(--u)) calc(78 * var(--u)) 0;
+  }
+
+  .timeline-header {
+    grid-template-columns: calc(94 * var(--u)) 1fr auto;
+    gap: 0 calc(38 * var(--u));
+    min-height: calc(94 * var(--u));
+    margin-bottom: calc(149 * var(--u));
+  }
+
+  .timeline-back {
+    justify-self: center;
+    width: calc(60 * var(--u));
+    height: calc(70 * var(--u));
+  }
+
+  .timeline-back svg {
+    width: calc(27 * var(--u));
+  }
+
+  .timeline-title {
+    font-size: calc(75 * var(--u));
+  }
+
+  .timeline-title-long {
+    font-size: calc(56 * var(--u));
+  }
+
+  .follow {
+    --follow-border: calc(5 * var(--u));
+
+    grid-column: auto;
+    width: calc(249 * var(--u));
+    height: calc(51 * var(--u));
+    margin-right: calc(18 * var(--u));
+    font-size: calc(32 * var(--u));
+  }
+
+  .follow-icon {
+    width: calc(64 * var(--u));
+    border-right-width: calc(4 * var(--u));
+  }
+
+  .follow-icon svg {
+    width: calc(34 * var(--u));
+  }
+
+  .follow-label {
+    padding: 0 0 calc(7 * var(--u));
+  }
+
+  .string {
+    --string: calc(16 * var(--u));
+    --string-depth: calc(12 * var(--u));
+    --branch: calc(250 * var(--u));
+  }
+
+  .story {
+    padding: 0 0 calc(220 * var(--u)) calc(104 * var(--u));
+  }
+
+  .story-heading {
+    padding-left: calc(212 * var(--u));
+    font-size: calc(48 * var(--u));
+  }
+
+  .story-body {
+    grid-template-columns: calc(504 * var(--u)) 1fr;
+    align-items: start;
+    gap: calc(48 * var(--u));
+    margin-top: calc(55 * var(--u));
+  }
+
+  /* The design uses 36px for two-sentence stories. Pipeline summaries are
+     about three times as long, so they are set smaller to sit by the photo. */
+  .story-text {
+    font-size: max(15px, calc(26 * var(--u)));
+    line-height: 1.7;
+  }
 }
