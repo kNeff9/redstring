@@ -54,7 +54,7 @@ export function Timeline() {
   return (
     <main className="timeline-page">
       <div className="timeline-header">
-        <Link to="/" className="timeline-back" aria-label="Back to timelines">
+        <Link to="/stories" className="timeline-back" aria-label="Back to timelines">
           <svg viewBox="0 0 27 39" fill="none" stroke="currentColor" strokeWidth="3.8" aria-hidden="true">
             <path d="M26 1.5 3 19.5 26 37.5" />
           </svg>

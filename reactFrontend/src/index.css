@@ -49,6 +49,11 @@
   box-sizing: border-box;
 }
 
+/* Keeps the navbar in the same spot on pages with and without a scrollbar */
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   margin: 0;
 }

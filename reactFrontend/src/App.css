@@ -17,3 +17,8 @@
   padding: 40px 20px;
   font-size: 18px;
 }
+
+.page-status-center {
+  padding-top: 120px;
+  text-align: center;
+}

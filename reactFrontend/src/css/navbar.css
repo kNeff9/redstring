@@ -22,46 +22,42 @@
   white-space: nowrap;
 }
 
-.navbar-item {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.navbar-item a {
+.navbar-links a {
   display: flex;
   align-items: center;
   height: 100%;
 }
 
-.navbar-soon {
-  cursor: default;
-}
-
 /* Marker under the current page: a red strip on the front face, and its shadow
-   side carrying on down the underside of the bar. */
-.navbar-item-current::before,
-.navbar-item-current::after {
-  content: '';
+   side carrying on down the underside of the bar. Navbar.jsx sets `left` to
+   the middle of the current link. */
+.navbar-marker {
   position: absolute;
   z-index: 1;
-  left: calc(50% - var(--marker-width) / 2);
+  bottom: 0;
   width: var(--marker-width);
+  height: var(--marker-height);
+  margin-left: calc(var(--marker-width) / -2);
+  background: var(--color-red);
   pointer-events: none;
 }
 
-.navbar-item-current::before {
-  bottom: 0;
-  height: var(--marker-height);
-  background: var(--color-red);
-}
-
-.navbar-item-current::after {
+.navbar-marker::after {
+  content: '';
+  position: absolute;
   top: 100%;
+  left: 0;
+  width: 100%;
   height: var(--depth);
   background: var(--color-red-shade);
   transform: skewX(-45deg);
   transform-origin: top;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .navbar-marker-sliding {
+    transition: left 450ms cubic-bezier(0.25, 0.62, 0.32, 1);
+  }
 }
 
 .navbar-fade {
