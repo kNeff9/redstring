@@ -1,0 +1,158 @@
+.sort-bar {
+  --box-border: 3px;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 28px;
+}
+
+.sort-bar-label {
+  font-size: 22px;
+  line-height: 1;
+}
+
+/* The boxes sit on one thin line that runs across the bar */
+.sort-bar-track {
+  position: relative;
+  order: 1;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.sort-bar-track::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - 1px);
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--color-face-front);
+}
+
+.sort-option,
+.view-switch {
+  position: relative;
+  border: var(--box-border) solid var(--color-face-front);
+  border-radius: 0;
+  background: var(--color-bg);
+}
+
+.sort-option {
+  padding: 4px 8px 7px;
+  font-size: 16px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.sort-option:hover {
+  border-color: var(--color-red-shade);
+}
+
+.sort-option[aria-pressed='true'],
+.sort-option[aria-pressed='true']:hover {
+  border-color: var(--color-red);
+}
+
+.view-switch {
+  --icon: 8px;
+  --icon-gap: 3px;
+
+  display: flex;
+}
+
+.view-option {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.view-option + .view-option {
+  border-left: var(--box-border) solid var(--color-face-front);
+}
+
+.view-option[aria-pressed='true'] {
+  color: var(--color-icon-dim);
+}
+
+.view-icon {
+  display: grid;
+  gap: var(--icon-gap);
+}
+
+.view-icon i {
+  width: var(--icon);
+  height: var(--icon);
+  background: currentColor;
+}
+
+.view-icon-blocks {
+  grid-template-columns: repeat(2, var(--icon));
+}
+
+.view-icon-stack i {
+  width: calc(2.7 * var(--icon));
+}
+
+@media (min-width: 800px) {
+  .sort-bar {
+    --box-border: calc(5 * var(--u));
+
+    flex-wrap: nowrap;
+    gap: 0;
+    margin-bottom: calc(56 * var(--u));
+  }
+
+  .sort-bar-label {
+    width: calc(264 * var(--u));
+    padding-bottom: calc(18 * var(--u));
+    font-size: calc(40 * var(--u));
+  }
+
+  .sort-bar-track {
+    order: 0;
+    flex: 1;
+    justify-content: flex-start;
+    gap: calc(102 * var(--u));
+    width: auto;
+    padding-left: calc(160 * var(--u));
+  }
+
+  .sort-bar-track::before {
+    top: calc(50% - 2 * var(--u));
+    height: calc(4 * var(--u));
+  }
+
+  .sort-option {
+    display: grid;
+    place-items: center;
+    height: calc(45 * var(--u));
+    /* Corben sits low on its line, so the extra space below centers it */
+    padding: 0 calc(5 * var(--u)) calc(7 * var(--u));
+    font-size: calc(28 * var(--u));
+    line-height: 1;
+  }
+
+  .view-switch {
+    --icon: calc(10 * var(--u));
+    --icon-gap: calc(3.5 * var(--u));
+  }
+
+  .view-option {
+    width: calc(47 * var(--u));
+    height: calc(41 * var(--u));
+  }
+
+  .view-option + .view-option {
+    border-left-width: calc(4 * var(--u));
+  }
+}

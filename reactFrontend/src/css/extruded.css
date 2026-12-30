@@ -1,0 +1,83 @@
+/* Turns a flat box into a 3D block. The box is the front face, ::before is
+   the left side and ::after is the underside. Both are drawn outside the box,
+   so leave --depth of free space to its left and below it.
+
+   --depth  how far back the block goes
+   --slope  how steep the top edge of the left side is (1 = 45 degrees) */
+@property --depth {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+.extruded {
+  --slope: 0.85;
+  --face-front: var(--color-face-front);
+  --face-side: var(--color-face-side);
+  --face-bottom: var(--color-face-bottom);
+
+  position: relative;
+  background: var(--face-front);
+}
+
+.extruded::before,
+.extruded::after {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--depth));
+  pointer-events: none;
+}
+
+.extruded::before {
+  top: 0;
+  bottom: calc(-1 * var(--depth));
+  width: var(--depth);
+  background: var(--face-side);
+  clip-path: polygon(
+    100% 0,
+    100% calc(100% - var(--depth)),
+    0 100%,
+    0 calc(var(--depth) * var(--slope))
+  );
+}
+
+.extruded::after {
+  top: 100%;
+  right: 0;
+  height: var(--depth);
+  background: var(--face-bottom);
+  clip-path: polygon(
+    var(--depth) 0,
+    100% 0,
+    calc(100% - var(--depth)) 100%,
+    0 100%
+  );
+}
+
+/* A clickable block comes forward: the front moves up and right while the
+   depth grows by the same amount, so its back corner stays where it was. */
+.extruded-link {
+  --rest-depth: 20px;
+  --lift: 6px;
+  --depth: var(--rest-depth);
+}
+
+.extruded-link:hover,
+.extruded-link:focus-visible {
+  --depth: calc(var(--rest-depth) + var(--lift));
+}
+
+.extruded-link:hover .extruded,
+.extruded-link:focus-visible .extruded {
+  transform: translate(var(--lift), calc(-1 * var(--lift)));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .extruded-link {
+    transition: --depth 180ms ease-out;
+  }
+
+  .extruded-link .extruded {
+    transition: transform 180ms ease-out;
+  }
+}

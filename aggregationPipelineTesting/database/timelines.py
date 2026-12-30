@@ -6,10 +6,10 @@ def insert_timeline(timeline):
     """Inserting a new timeline object that holds one story"""
 
     # Columns in timeline table:
-    # id | title | centroid
+    # id | title | centroid | category
 
-    sql = """INSERT INTO timelines (id, title, centroid)
-            VALUES (%s, %s, %s);"""
+    sql = """INSERT INTO timelines (id, title, centroid, category)
+            VALUES (%s, %s, %s, %s);"""
     
     config = load_config()
 
@@ -22,7 +22,8 @@ def insert_timeline(timeline):
                 cur.execute(sql, (
                     str(timeline.id),
                     timeline.title,
-                    timeline.centroid.tolist()
+                    timeline.centroid.tolist(),
+                    timeline.category
                 ))
 
                 conn.commit()

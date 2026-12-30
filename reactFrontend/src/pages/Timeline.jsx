@@ -1,21 +1,17 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
+import FollowButton from '../components/FollowButton.jsx'
+import StoryEntry from '../components/StoryEntry.jsx'
 import { fetchAPI } from '../services/client.js'
+import { placeholderColor } from '../utils/placeholders.js'
+import { titleClass } from '../utils/titles.js'
+import '../css/extruded.css'
 import '../css/timeline.css'
 
-function formatDate(value) {
-  if (!value) return ''
-  const parsed = new Date(value)
-  if (Number.isNaN(parsed.getTime())) return value
-  return parsed.toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  })
-}
-
-function Timeline() {
+/** One timeline: its stories in order, hanging off the 3D red string. */
+export function Timeline() {
   const { timelineId } = useParams()
+  const [title, setTitle] = useState('')
   const [stories, setStories] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -23,72 +19,67 @@ function Timeline() {
   useEffect(() => {
     let isMounted = true
 
-    async function loadStories() {
+    async function loadTimeline() {
       try {
         setLoading(true)
-        const data = await fetchAPI(`/timelines/${timelineId}`)
+        // The stories endpoint does not return the title, so it comes from the list
+        const [timelines, data] = await Promise.all([
+          fetchAPI('/timelines'),
+          fetchAPI(`/timelines/${timelineId}`),
+        ])
         if (isMounted) {
-          // Accept either a raw array of stories or an object wrapping them.
-          setStories(Array.isArray(data) ? data : data?.stories ?? [])
+          setTitle(timelines.find(({ id }) => id === timelineId)?.title ?? '')
+          setStories(Array.isArray(data) ? data : [])
         }
       } catch (err) {
-        if (isMounted) {
-          setError(err.message)
-        }
+        if (isMounted) setError(err.message)
       } finally {
-        if (isMounted) {
-          setLoading(false)
-        }
+        if (isMounted) setLoading(false)
       }
     }
 
-    loadStories()
+    loadTimeline()
 
     return () => {
       isMounted = false
     }
   }, [timelineId])
 
+  // The API sends the newest story first. The string runs from the first
+  // story down to the latest one, as in the design.
+  const oldestFirst = stories
+    .map((story, position) => ({ ...story, color: placeholderColor(timelineId, position) }))
+    .reverse()
+
   return (
     <main className="timeline-page">
-      <Link to="/" className="back-link" aria-label="Back to timelines">
-        <svg
-          className="back-icon"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-          focusable="false"
-        >
-          <line x1="20" y1="12" x2="4" y2="12" />
-          <polyline points="11 5 4 12 11 19" />
-        </svg>
-      </Link>
+      <div className="timeline-header">
+        <Link to="/stories" className="timeline-back" aria-label="Back to timelines">
+          <svg viewBox="0 0 27 39" fill="none" stroke="currentColor" strokeWidth="3.8" aria-hidden="true">
+            <path d="M26 1.5 3 19.5 26 37.5" />
+          </svg>
+        </Link>
+        <h1 className={titleClass('timeline-title', title)}>{title}</h1>
+        <FollowButton key={timelineId} timelineId={timelineId} />
+      </div>
 
-      {loading && <p className="timeline-status">Loading stories...</p>}
-      {error && <p className="timeline-status">Error: {error}</p>}
-
+      {loading && <p className="page-status" role="status">Loading stories...</p>}
+      {error && <p className="page-status" role="alert">Could not load this timeline: {error}</p>}
       {!loading && !error && stories.length === 0 && (
-        <p className="timeline-status">No stories found for this timeline.</p>
+        <p className="page-status">No stories found for this timeline.</p>
       )}
 
       {!loading && !error && stories.length > 0 && (
-        <ul className="story-list">
-          {stories.map((story, index) => (
-            <li key={story.id ?? index} className="story-item">
-              <article className="story-card">
-                <time className="story-date">{formatDate(story.date)}</time>
-                {/* {story.num != null && (
-                  <span className="story-number">{story.num}</span>
-                )} */}
-                <p className="story-content">{story.content}</p>
-              </article>
-            </li>
-          ))}
-        </ul>
+        <div className="string">
+          <span className="string-spine extruded" aria-hidden="true" />
+          <ol className="string-stories">
+            {oldestFirst.map((story) => (
+              <li key={story.id}>
+                <StoryEntry story={story} />
+              </li>
+            ))}
+          </ol>
+        </div>
       )}
     </main>
   )

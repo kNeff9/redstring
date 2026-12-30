@@ -1,0 +1,142 @@
+/* The hero is measured from the top of the featured photo. On small screens
+   --u is based on a 700px wide frame, so the featured chain fills the screen
+   and the others show at its edges. */
+.home {
+  --u: calc(100vw / 700);
+  --featured-left: 66;
+}
+
+.hero {
+  position: relative;
+  height: calc(1051 * var(--u));
+  overflow: hidden;
+}
+
+/* The chains sink into the background towards the bottom */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: calc(599 * var(--u)) 0 0;
+  background: linear-gradient(to bottom, transparent, var(--color-bg));
+  pointer-events: none;
+}
+
+/* Everything in a chain is sized for the featured one, which is 567px wide in
+   Figma, and multiplied by --scale for the smaller ones.
+
+   --x, --y   position compared to the featured chain
+   --rise     how far below its place the chain starts
+   --delay    when it starts moving */
+.chain {
+  --k: calc(var(--scale) * var(--u));
+
+  position: absolute;
+  top: calc((130 + var(--y)) * var(--u));
+  left: calc((var(--featured-left) + var(--x)) * var(--u));
+  width: calc(567 * var(--k));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chain-featured {
+  --scale: 1;
+  --x: 0;
+  --y: 0;
+  --rise: 916;
+  --delay: 660ms;
+}
+
+.chain-right {
+  --scale: 0.584;
+  --x: 594;
+  --y: 177;
+  --rise: 739;
+  --delay: 440ms;
+  opacity: 0.1;
+}
+
+.chain-left {
+  --scale: 0.515;
+  --x: -248;
+  --y: 78;
+  --rise: 837;
+  --delay: 220ms;
+  opacity: 0.1;
+}
+
+.chain-back {
+  --scale: 0.428;
+  --x: 215;
+  --y: 186;
+  --rise: 730;
+  --delay: 0ms;
+  opacity: 0.05;
+}
+
+@keyframes chain-rise {
+  from {
+    transform: translateY(calc(var(--rise) * var(--u)));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chain {
+    animation: chain-rise 680ms cubic-bezier(0.25, 0.62, 0.32, 1) var(--delay) backwards;
+  }
+}
+
+/* A story is as tall as the distance between two photos in Figma. The red
+   string fills what the text leaves, so it always reaches the next photo. */
+.chain-story {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(917 * var(--k));
+}
+
+.chain-story::after {
+  content: '';
+  flex: 1;
+  width: calc(21 * var(--k));
+  min-height: calc(120 * var(--k));
+  margin: calc(39 * var(--k)) auto 0;
+  background: var(--color-red);
+}
+
+.chain-story:last-child::after {
+  content: none;
+}
+
+.chain-photo {
+  flex: none;
+  height: calc(378 * var(--k));
+}
+
+.chain-headline,
+.chain-text {
+  padding: 0 calc(28 * var(--k));
+}
+
+.chain-headline {
+  margin-top: calc(8 * var(--k));
+  font-size: calc(50 * var(--k));
+  line-height: 1.86;
+  white-space: nowrap;
+}
+
+.chain-text {
+  font-size: calc(27 * var(--k));
+  line-height: 1.75;
+}
+
+@media (min-width: 800px) {
+  .home {
+    --u: clamp(0.52px, calc(100vw / 1728 * var(--page-scale)), calc(1px * var(--page-scale)));
+    --featured-left: 389;
+  }
+
+  .chain-text {
+    font-size: calc(25 * var(--k));
+    line-height: 1.86;
+  }
+}
