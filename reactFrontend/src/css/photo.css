@@ -1,0 +1,16 @@
+.photo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+/* Out of the flow, so a tall photo is cropped instead of stretching its card.
+   Faces are usually near the top, so less is cut off there. */
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 12%;
+}

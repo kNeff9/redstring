@@ -2,6 +2,7 @@ from sentence_transformers import SentenceTransformer
 from sklearn.metrics.pairwise import cosine_similarity
 from sklearn.cluster import AgglomerativeClustering
 from database.urls import *
+from urllib.parse import urlparse
 import newspaper
 import feedparser
 import spacy
@@ -15,6 +16,9 @@ class Cluster:
         # Array of real article texts
         self.articles = []
 
+        # Where each article came from: {"url", "outlet", "title"}
+        self.sources = []
+
         # The embedding score, computed from list of embeddings via compute_centroid()
         self.centroid = None
 
@@ -23,9 +27,10 @@ class Cluster:
 
         self.title = None
     
-    def add_article(self, article):
+    def add_article(self, article, source):
 
         self.articles.append(article)
+        self.sources.append(source)
 
     def add_embedding(self, val):
 
@@ -152,6 +157,55 @@ world_news_feeds = [
 ]
 headlines = []
 
+# Names to show for each outlet, by web address
+OUTLETS = {
+    'apnews.com': 'Associated Press',
+    'bbc.co.uk': 'BBC News',
+    'bbc.com': 'BBC News',
+    'reuters.com': 'Reuters',
+    'aljazeera.com': 'Al Jazeera',
+    'theguardian.com': 'The Guardian',
+    'npr.org': 'NPR',
+    'cnn.com': 'CNN',
+    'dw.com': 'DW',
+    'france24.com': 'France 24',
+    'abcnews.go.com': 'ABC News',
+    'abcnews.com': 'ABC News',
+    'nytimes.com': 'The New York Times',
+    'washingtonpost.com': 'The Washington Post',
+    'sky.com': 'Sky News',
+    'skynews.com': 'Sky News',
+    'upi.com': 'UPI',
+    'rfi.fr': 'RFI',
+    'cnbc.com': 'CNBC',
+    'cbsnews.com': 'CBS News',
+    'nbcnews.com': 'NBC News',
+    'yahoo.com': 'Yahoo News',
+    'indiatimes.com': 'The Times of India',
+    'politico.com': 'Politico',
+    'usatoday.com': 'USA Today',
+}
+
+
+def outlet_name(entry):
+
+    """The name of the outlet that published an RSS entry"""
+
+    # Google News links lead to news.google.com, but it names the real outlet
+    named = entry.get('source', {}).get('title')
+
+    if named:
+        return named
+
+    host = (urlparse(entry.link).hostname or '').removeprefix('www.')
+
+    for domain, name in OUTLETS.items():
+
+        if host == domain or host.endswith('.' + domain):
+            return name
+
+    return host or 'Unknown source'
+
 
 def fetch_articles():
 
@@ -159,6 +213,7 @@ def fetch_articles():
 
     titles = []
     articles = []
+    sources = []
 
     for source in article_links:
 
@@ -186,14 +241,22 @@ def fetch_articles():
                         article = newspaper.article(entry.link)
                         titles.append(article.title)
                         articles.append(article.text)
+                        sources.append({
+                            'url': entry.link,
+                            'outlet': outlet_name(entry),
+                            'title': article.title or entry.title
+                        })
                         insert_url(entry.link) # Adding new url to db seen_urls table
                     except:
                         continue
     
-    return (titles, articles)
+    return (titles, articles, sources)
 
 
-def get_article_clusters(articles):
+def get_article_clusters(articles, sources = None):
+
+    if sources is None:
+        sources = [None] * len(articles)
 
     model = SentenceTransformer('all-mpnet-base-v2')
 
@@ -211,13 +274,13 @@ def get_article_clusters(articles):
 
     article_clusters = {} # This is a dictionary for clustering articles based on their label (same label means similar articles)
 
-    for label, article, embedding in zip(labels, articles, embeddings):
+    for label, article, source, embedding in zip(labels, articles, sources, embeddings):
 
         if label not in article_clusters:
 
             article_clusters[label] = Cluster()
 
-        article_clusters[label].add_article(article)
+        article_clusters[label].add_article(article, source)
         article_clusters[label].add_embedding(embedding)
 
     

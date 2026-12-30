@@ -9,7 +9,7 @@ The process looks like this:
 
 1. Stories gathered from RSS feeds
 2. Stories are given a vector embedding and clustered based on similarity/subject matter
-3. Clusters are turned into a new short summary via anthropic api
+3. Clusters are turned into a title and a new short summary via anthropic api, and a free photo is found on Wikimedia Commons
 4. Vector embedding of new score is compared to existing timelines to find possible fits
 5. Final sorting process uses LLM to gauge candidates for timeline fit
 
@@ -84,6 +84,29 @@ python main.py
 ```
 
 This allows the story collection/timeline organization process to run. 
+
+--- 
+
+### Updating an existing database
+
+New databases already have story titles, images, sources and timeline categories. If yours was made before those were added, update it once, before starting the new version of the site. This keeps your data:
+
+```bash
+docker compose up -d db
+docker compose exec db sh -c 'psql -v ON_ERROR_STOP=1 -U $POSTGRES_USER -d $POSTGRES_DB -f /docker-entrypoint-initdb.d/migration_001.sql'
+docker compose up -d --build
+```
+
+Then fill in the stories you already have, with the same Python setup as the pipeline:
+
+```bash
+cd aggregationPipelineTesting
+python backfill.py
+```
+
+### Images
+
+Photos come from Wikimedia Commons, which needs no API key. They are file photos of the story's subject, not of the event itself. Most of their licenses require showing the author and license, so keep the credit line under each photo.
 
 --- 
 

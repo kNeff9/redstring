@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import Photo from './Photo.jsx'
 import TimelineMeta from './TimelineMeta.jsx'
 import { placeholderColor } from '../utils/placeholders.js'
 import { titleClass } from '../utils/titles.js'
@@ -21,7 +22,11 @@ export function TimelineStackItem({ timeline }) {
         </div>
         <div className="stack-item-photos" aria-hidden="true">
           {Array.from({ length: PHOTO_COUNT }, (_, index) => (
-            <span key={index} style={{ backgroundColor: placeholderColor(timeline.id, index) }} />
+            <Photo
+              key={index}
+              image={timeline.images?.[index]}
+              color={placeholderColor(timeline.id, index)}
+            />
           ))}
         </div>
       </article>

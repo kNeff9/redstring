@@ -1,4 +1,4 @@
-// Flat colors that stand in for photos until stories have images.
+// Flat colors that stand in for photos when a story has no image.
 const COLORS = [
   '#4a6885', // slate blue
   '#b98a45', // ochre

@@ -29,7 +29,9 @@ services:
       POSTGRES_PASSWORD: ${DB_PASSWORD}
     volumes:
       - postgres_data:/var/lib/postgresql
+      # Docker runs these in name order, and only when the database is new
       - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./migrations/001_titles_categories_images.sql:/docker-entrypoint-initdb.d/migration_001.sql
 
 volumes:
   postgres_data:

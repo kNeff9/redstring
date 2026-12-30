@@ -48,18 +48,13 @@
   cursor: pointer;
 }
 
-.sort-option:hover:not(:disabled) {
+.sort-option:hover {
   border-color: var(--color-red-shade);
 }
 
 .sort-option[aria-pressed='true'],
 .sort-option[aria-pressed='true']:hover {
   border-color: var(--color-red);
-}
-
-.sort-option:disabled {
-  color: color-mix(in srgb, var(--color-ink) 45%, var(--color-bg));
-  cursor: default;
 }
 
 .view-switch {

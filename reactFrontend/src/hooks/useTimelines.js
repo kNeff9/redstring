@@ -1,7 +1,10 @@
 import { useState, useEffect } from 'react'
 import { fetchAPI } from '../services/client.js'
 
-// GET /timelines only returns titles, so the story count and dates come from
+// The stack view shows the most photos: the four newest stories
+const PHOTO_COUNT = 4
+
+// GET /timelines has no story details, so the count, dates and photos come from
 // each timeline's own stories (newest first).
 async function loadSummary(timeline) {
   try {
@@ -10,6 +13,7 @@ async function loadSummary(timeline) {
     return {
       ...timeline,
       storyCount: stories.length,
+      images: stories.slice(0, PHOTO_COUNT).map(({ image }) => image),
       firstDate: stories.at(-1)?.date,
       lastDate: stories[0]?.date,
     }
@@ -19,7 +23,7 @@ async function loadSummary(timeline) {
   }
 }
 
-/** Loads every timeline with its story count and first and last story dates. */
+/** Loads every timeline with its story count, first and last story dates, and photos. */
 export function useTimelines() {
   const [timelines, setTimelines] = useState([])
   const [loading, setLoading] = useState(true)

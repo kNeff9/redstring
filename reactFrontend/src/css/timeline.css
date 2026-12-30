@@ -150,9 +150,57 @@
   margin-top: 16px;
 }
 
+.story-date {
+  margin-top: 4px;
+  padding-left: calc(var(--branch) + 2px);
+  font-size: 14px;
+  color: var(--color-ink-dim);
+}
+
+.story-figure {
+  margin: 0;
+}
+
 .story-photo {
   width: 100%;
   aspect-ratio: 504 / 336;
+}
+
+.story-credit {
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--color-ink-dim);
+  overflow-wrap: anywhere;
+}
+
+.story-credit a {
+  text-decoration: underline;
+}
+
+.story-credit a:hover {
+  color: var(--color-ink);
+}
+
+.story-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.story-source {
+  display: block;
+  padding: 3px 9px 6px;
+  border: 3px solid var(--color-face-front);
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.story-source:hover {
+  border-color: var(--color-red-shade);
 }
 
 .story-text {
@@ -228,6 +276,23 @@
   .story-heading {
     padding-left: calc(212 * var(--u));
     font-size: calc(48 * var(--u));
+  }
+
+  .story-date {
+    margin-top: 0;
+    padding-left: calc(212 * var(--u));
+    font-size: max(12px, calc(20 * var(--u)));
+  }
+
+  .story-sources {
+    gap: calc(24 * var(--u));
+    margin-top: calc(42 * var(--u));
+  }
+
+  .story-source {
+    padding: calc(5 * var(--u)) calc(14 * var(--u)) calc(10 * var(--u));
+    border-width: calc(5 * var(--u));
+    font-size: max(12px, calc(26 * var(--u)));
   }
 
   .story-body {

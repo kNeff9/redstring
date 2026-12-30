@@ -6,7 +6,7 @@
 
 class Timeline:
 
-    def __init__(self, id, centroid, title, description = ""):
+    def __init__(self, id, centroid, title, description = "", category = None):
         
         # UUID for organizing in database and connecting to stories
         self.id = id
@@ -18,6 +18,9 @@ class Timeline:
         self.title = title
 
         self.description = description
+
+        # One of CATEGORIES in categories.py, chosen once when the timeline is created
+        self.category = category
 
         # When a new timeline is created, it has >= 1 story
         self.numStories = 1

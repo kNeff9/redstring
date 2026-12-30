@@ -2,13 +2,13 @@ import psycopg2
 from database.config import load_config
 
 # Columns in timeline table:
-# id | title | centroid
+# id | title | centroid | category
 
 def fetch_all_timelines():
 
     """Getting all timeline objects from db"""
 
-    sql = """SELECT * FROM timelines;"""
+    sql = """SELECT id, title, category FROM timelines;"""
 
     config = load_config()
 

@@ -18,6 +18,7 @@
   --color-bg: #0a0a0a;
   --color-ink: #e6e8de;
   --color-white: #ffffff;
+  --color-ink-dim: #9b9c95;
 
   /* The three visible faces of a 3D block, lit from the front */
   --color-face-front: #1a1a1a;

@@ -6,8 +6,18 @@ import { useTimelines } from '../hooks/useTimelines.js'
 import { parseDate } from '../utils/dates.js'
 import '../css/timelineList.css'
 
+const byNewest = (a, b) => (parseDate(b.lastDate) ?? 0) - (parseDate(a.lastDate) ?? 0)
+
 const COMPARE = {
-  newest: (a, b) => (parseDate(b.lastDate) ?? 0) - (parseDate(a.lastDate) ?? 0),
+  newest: byNewest,
+  // Alphabetical, with the newest first inside each category. Timelines
+  // without a category go last.
+  category: (a, b) => {
+    if (a.category === b.category) return byNewest(a, b)
+    if (!a.category) return 1
+    if (!b.category) return -1
+    return a.category.localeCompare(b.category)
+  },
   length: (a, b) => (b.storyCount ?? 0) - (a.storyCount ?? 0),
 }
 

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import Photo from './Photo.jsx'
 import TimelineMeta from './TimelineMeta.jsx'
 import { placeholderColor } from '../utils/placeholders.js'
 import { titleClass } from '../utils/titles.js'
@@ -18,7 +19,11 @@ export function TimelineBlockItem({ timeline }) {
       <article className="block-item-pile">
         <div className="block-item-photos" aria-hidden="true">
           {PHOTO_POSITIONS.map((position) => (
-            <span key={position} style={{ backgroundColor: placeholderColor(timeline.id, position) }} />
+            <Photo
+              key={position}
+              image={timeline.images?.[position]}
+              color={placeholderColor(timeline.id, position)}
+            />
           ))}
         </div>
         <div className="block-item-front extruded">
