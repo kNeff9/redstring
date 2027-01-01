@@ -108,6 +108,8 @@ python backfill.py
 
 Photos come from Wikimedia Commons, which needs no API key. They are file photos of the story's subject, not of the event itself. Most of their licenses require showing the author and license, so keep the credit line under each photo.
 
+The Commons search is often too busy for scripts. When it is, the pipeline picks from the photos in the subject's Wikipedia article instead. Stories that still have no photo are tried again the next time you run `backfill.py`.
+
 --- 
 
 ### Stopping container
